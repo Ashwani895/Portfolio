@@ -11,7 +11,8 @@ function Projects() {
       title: "🚨 Fraud Detection Dashboard",
       description:
         "Real-time fraud monitoring dashboard with rule-based risk scoring, classification and filtering system.",
-      live: "https://fraud-detection-da-git-ce2f28-ashwani-mishras-projects-93022c83.vercel.app/",
+      // No public demo URL yet: the previous link was a Vercel preview
+      // deployment behind SSO login, so only the GitHub link is shown.
       github: "https://github.com/Ashwani895/fraud-detection-dashboard",
     },
     {
