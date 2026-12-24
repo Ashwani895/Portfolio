@@ -39,19 +39,23 @@ function Typewriter({ words, className = "" }) {
   useEffect(() => {
     const current = words[index % words.length];
     const speed = deleting ? 40 : 90;
+    let holdTimeout;
     const timeout = setTimeout(() => {
       const next = deleting
         ? current.substring(0, sub.length - 1)
         : current.substring(0, sub.length + 1);
       setSub(next);
       if (!deleting && next === current) {
-        setTimeout(() => setDeleting(true), 1400);
+        holdTimeout = setTimeout(() => setDeleting(true), 1400);
       } else if (deleting && next === "") {
         setDeleting(false);
         setIndex((i) => i + 1);
       }
     }, speed);
-    return () => clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+      clearTimeout(holdTimeout);
+    };
   }, [sub, deleting, index, words]);
 
   return (
@@ -95,7 +99,7 @@ function Hero() {
   ];
 
   return (
-    <section className="relative min-h-screen pt-32 pb-20 bg-gradient-to-br from-[#0b0f1a] via-[#0f172a] to-[#1e1b4b] text-white overflow-hidden">
+    <section id="home" className="relative min-h-screen pt-32 pb-20 bg-gradient-to-br from-[#0b0f1a] via-[#0f172a] to-[#1e1b4b] text-white overflow-hidden">
       {/* Animated Aurora Blobs */}
       <motion.div
         aria-hidden
@@ -215,6 +219,7 @@ function Hero() {
               className="group px-7 py-3 rounded-xl border border-white/20 text-gray-200 hover:bg-white/10 hover:border-white/40 transition-all duration-300 flex items-center gap-2"
             >
               <motion.svg
+                aria-hidden="true"
                 className="w-4 h-4"
                 fill="none"
                 stroke="currentColor"
@@ -245,9 +250,9 @@ function Hero() {
                 whileHover={{ y: -4 }}
                 className="relative"
               >
-                <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-br from-white to-gray-400 bg-clip-text text-transparent">
+                <p className="text-3xl md:text-4xl font-bold bg-gradient-to-br from-white to-gray-400 bg-clip-text text-transparent">
                   <Counter to={stat.value} />
-                </h2>
+                </p>
                 <p className="text-gray-500 text-xs md:text-sm uppercase tracking-wider mt-1">
                   {stat.label}
                 </p>
@@ -306,6 +311,7 @@ function Hero() {
 
       {/* Scroll hint */}
       <motion.div
+        aria-hidden="true"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}

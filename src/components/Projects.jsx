@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 function Projects() {
   const scrollRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
 
   const projects = [
     {
@@ -57,8 +58,10 @@ function Projects() {
     const container = scrollRef.current;
     if (!container) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const interval = setInterval(() => {
-      if (!isHovered) {
+      if (!isHovered && !isFocused) {
         container.scrollLeft += 1;
 
         // Reset scroll for infinite effect
@@ -69,7 +72,7 @@ function Projects() {
     }, 15); // speed control
 
     return () => clearInterval(interval);
-  }, [isHovered]);
+  }, [isHovered, isFocused]);
 
   const scroll = (direction) => {
     const container = scrollRef.current;
@@ -99,17 +102,21 @@ function Projects() {
 
           <div className="flex gap-4">
             <button
+              type="button"
               onClick={() => scroll("left")}
+              aria-label="Scroll projects left"
               className="w-12 h-12 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all"
             >
-              ←
+              <span aria-hidden="true">←</span>
             </button>
 
             <button
+              type="button"
               onClick={() => scroll("right")}
+              aria-label="Scroll projects right"
               className="w-12 h-12 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all"
             >
-              →
+              <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>
@@ -119,13 +126,20 @@ function Projects() {
           ref={scrollRef}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="flex gap-8 overflow-x-hidden"
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          onTouchStart={() => setIsHovered(true)}
+          onTouchEnd={() => setIsHovered(false)}
+          className="flex gap-8 overflow-x-auto no-scrollbar snap-x"
         >
-          {extendedProjects.map((project, index) => (
+          {extendedProjects.map((project, index) => {
+            const isDuplicate = index >= projects.length;
+            return (
             <motion.div
-              key={index}
+              key={`${project.title}-${index}`}
+              aria-hidden={isDuplicate || undefined}
               whileHover={{ scale: 1.05 }}
-              className="min-w-[380px] md:min-w-[420px] p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-xl shadow-black/30 hover:border-purple-500/40 transition-all duration-500 flex flex-col justify-between"
+              className="min-w-[85vw] sm:min-w-[380px] md:min-w-[420px] snap-start p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-xl shadow-black/30 hover:border-purple-500/40 transition-all duration-500 flex flex-col justify-between"
             >
               <div>
                 <h3 className="text-xl font-semibold mb-4">
@@ -137,27 +151,36 @@ function Projects() {
                 </p>
               </div>
 
-              <div className="flex gap-4 mt-8">
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-medium shadow-md shadow-purple-500/30 hover:scale-105 transition-all duration-300"
-                >
-                  Live Demo
-                </a>
+              <div className="flex flex-wrap gap-4 mt-8">
+                {project.live && project.live !== project.github && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isDuplicate ? -1 : undefined}
+                    aria-label={`${project.title} live demo (opens in a new tab)`}
+                    className="px-5 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-medium shadow-md shadow-purple-500/30 hover:scale-105 transition-all duration-300"
+                  >
+                    Live Demo
+                  </a>
+                )}
 
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2 rounded-lg border border-white/20 text-gray-300 text-sm hover:bg-white/5 transition-all duration-300"
-                >
-                  GitHub
-                </a>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isDuplicate ? -1 : undefined}
+                    aria-label={`${project.title} on GitHub (opens in a new tab)`}
+                    className="px-5 py-2 rounded-lg border border-white/20 text-gray-300 text-sm hover:bg-white/5 transition-all duration-300"
+                  >
+                    GitHub
+                  </a>
+                )}
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
 
       </div>
