@@ -21,7 +21,7 @@ const itemVariants = {
 const highlights = [
   {
     title: "Experience",
-    desc: "Fresher with hands on experience in building modern web applications using React & Node.js.",
+    desc: "Currently working at Paytm as a LAM Automation Engineer, with hands-on experience building modern web applications using React & Node.js.",
     icon: Briefcase,
     gradient: "from-blue-500 to-cyan-400",
   },
@@ -115,6 +115,15 @@ function About() {
             focused on building scalable, high-performance web applications. I enjoy
             solving real-world problems through clean UI design, structured state
             management, and optimized backend architecture.
+          </p>
+
+          <p className="relative mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-300">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            Current Employment — LAM Automation Engineer, Paytm
+            <span className="text-emerald-400/80">· Present</span>
           </p>
 
           <p className="relative text-gray-400 leading-relaxed text-lg mt-6">
