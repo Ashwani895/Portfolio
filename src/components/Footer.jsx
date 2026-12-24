@@ -1,6 +1,6 @@
 function Footer() {
   return (
-    <footer className="relative bg-[#0b0f1a] text-gray-400 mt-20 border-t border-white/10">
+    <footer className="relative bg-[#0b0f1a] text-gray-400 border-t border-white/10">
 
       {/* Top Glow Line */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-purple-500/40 to-transparent"></div>
@@ -29,6 +29,12 @@ function Footer() {
             className="hover:text-white transition-colors duration-300"
           >
             Projects
+          </a>
+          <a
+            href="#skills"
+            className="hover:text-white transition-colors duration-300"
+          >
+            Skills
           </a>
           <a
             href="#contact"

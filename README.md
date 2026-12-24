@@ -1,16 +1,36 @@
-# React + Vite
+# Ashwani Mishra — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio website for Ashwani Mishra, a fullstack developer working
+with React, Node.js and modern JavaScript.
 
-Currently, two official plugins are available:
+Built with React, Vite, Tailwind CSS, Framer Motion and Lucide icons. This
+repository contains the frontend only; there is no backend code or API
+configuration in this repo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Sections
 
-## React Compiler
+- Hero with downloadable resume (`public/Ashwani_Mishra_Resume.pdf`)
+- About
+- Projects
+- Skills
+- Contact
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Development
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Build and checks
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## Deployment
+
+The production build is a static site (`dist/`) and can be deployed to any
+static host. Environment variables are not required by the current code.

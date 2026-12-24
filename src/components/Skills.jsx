@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 function Skills() {
   const scrollRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const [centerIndex, setCenterIndex] = useState(0);
 
   const skills = [
@@ -31,8 +32,10 @@ function Skills() {
     const container = scrollRef.current;
     if (!container) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const interval = setInterval(() => {
-      if (!isHovered) {
+      if (!isHovered && !isFocused) {
         container.scrollLeft -= 1;
 
         if (container.scrollLeft <= 0) {
@@ -49,7 +52,7 @@ function Skills() {
     }, 15);
 
     return () => clearInterval(interval);
-  }, [isHovered, skills.length]);
+  }, [isHovered, isFocused, skills.length]);
 
   return (
     <section
@@ -73,7 +76,11 @@ function Skills() {
           ref={scrollRef}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="flex gap-10 overflow-x-hidden items-center"
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          onTouchStart={() => setIsHovered(true)}
+          onTouchEnd={() => setIsHovered(false)}
+          className="flex gap-10 overflow-x-auto no-scrollbar items-center"
         >
           {extendedSkills.map((category, index) => {
             const realIndex = index % skills.length;
@@ -81,13 +88,14 @@ function Skills() {
 
             return (
               <motion.div
-                key={index}
+                key={`${category.title}-${index}`}
+                aria-hidden={index >= skills.length || undefined}
                 animate={{
                   scale: isCenter ? 1.1 : 0.9,
                   opacity: isCenter ? 1 : 0.6,
                 }}
                 transition={{ duration: 0.4 }}
-                className="min-w-[320px] p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-xl shadow-black/30 hover:border-purple-500/40 transition-all duration-500"
+                className="min-w-[85vw] sm:min-w-[320px] p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-xl shadow-black/30 hover:border-purple-500/40 transition-all duration-500"
               >
                 <h3 className="text-lg font-semibold mb-6 text-blue-400">
                   {category.title}
